@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spot · Hamburguesas Artesanales · Monterrey</title>
+  <meta name="description" content="Spot — Las mejores hamburguesas artesanales de Monterrey. Ingredientes frescos, sabores únicos. Pide en línea.">
+  
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Hoja de Estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav>
+    <div class="nav-logo" onclick="showPage('home')">
+      <div class="logo-ring">S</div>
+      <span class="logo-text">Spot</span>
+    </div>
+    <div class="nav-right">
+      <!-- BOTÓN MODO OSCURO / MODO CLARO (W3Schools CSS Variables) -->
+      <button class="btn-theme" id="btn-theme" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema claro / oscuro">
+        <span class="theme-ico" id="theme-ico">☀️</span>
+        <span class="theme-text" id="theme-text">Modo Claro</span>
+      </button>
+
+      <button class="btn-cart" id="btn-cart" onclick="toggleCart()" aria-label="Ver carrito">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-badge" id="cart-badge"></span>
+      </button>
+      <div id="auth-btns" style="display:flex;gap:8px">
+        <button class="btn-out" onclick="openModal('login')">Ingresar</button>
+        <button class="btn-prim" onclick="openModal('register')">Registrarse</button>
+      </div>
+      <div id="user-info" style="display:none">
+        <button class="btn-user" onclick="signOutUser()">
+          <span id="u-avatar">U</span>
+          <span id="u-name">Usuario</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PÁGINA PRINCIPAL (HOME) -->
+  <div id="page-home" class="page active">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-fade"></div>
+      <div class="hero-content">
+        <div class="hero-tag">Hamburguesas Artesanales · Monterrey</div>
+        <h1>SPOT</h1>
+        <p class="hero-sub">#LIFE IS OUR SPOT! — Sabores que te marcan, momentos que recuerdas</p>
+        <button class="btn-order pulse" onclick="showPage('menu')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          Ver Menú y Ordenar
+        </button>
+      </div>
+    </section>
+
+    <div class="features">
+      <div class="feat-inner">
+        <div class="feat"><div class="feat-ico">🥩</div><div><h4>Carne fresca</h4><p>Seleccionada diariamente</p></div></div>
+        <div class="feat"><div class="feat-ico">🍞</div><div><h4>Pan brioche</h4><p>Horneado con amor</p></div></div>
+        <div class="feat"><div class="feat-ico">🧀</div><div><h4>Quesos premium</h4><p>Combinaciones únicas</p></div></div>
+        <div class="feat"><div class="feat-ico">🔥</div><div><h4>Hecho al momento</h4><p>Siempre caliente y fresco</p></div></div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN DE ESPECIALIDADES DESTACADAS (CON INGREDIENTES Y PRECIOS) -->
+    <section class="gallery-sec">
+      <div class="sec-label">
+        <h2>Nuestras Especialidades</h2>
+        <p>Platillos insignia preparados al momento con ingredientes 100% frescos</p>
+      </div>
+      <div class="gallery-grid">
+        <!-- PLATILLO 1: CLASSY -->
+        <div class="g-card">
+          <div class="g-card-media">
+            <img src="burger-hero.jpg" alt="Hamburguesa Spot Classy con papas fritas">
+          </div>
+          <div class="g-card-body">
+            <div class="g-card-top">
+              <h3 class="g-card-title">🍔 Burger Classy</h3>
+              <span class="g-card-price">$130</span>
+            </div>
+            <p class="g-card-desc">Nuestra clásica de la casa con el balance perfecto de sabores tradicionales.</p>
+            <div class="g-card-ing">
+              <strong>🥗 Ingredientes:</strong>
+              Carne de res seleccionada (180g), doble queso cheddar fundido, tocino crujiente, cebolla caramelizada suave y salsa secreta Classy en pan brioche artesanal.
+            </div>
+            <button class="g-card-btn" onclick="addBurger(1); showPage('menu');">
+              Pedir Platillo · $130
+            </button>
+          </div>
+        </div>
+
+        <!-- PLATILLO 2: BRISKET -->
+        <div class="g-card featured">
+          <div class="g-card-media">
+            <div class="g-ph">🥩<span>Ahumado 12 Horas</span></div>
+          </div>
+          <div class="g-card-body">
+            <div class="g-card-top">
+              <h3 class="g-card-title">🥩 Brisket Burger</h3>
+              <span class="g-card-price">$200</span>
+            </div>
+            <p class="g-card-desc">Sabor ahumado a la leña, contundente, suave y extremadamente jugoso.</p>
+            <div class="g-card-ing">
+              <strong>🥗 Ingredientes:</strong>
+              Carne de res premium (180g), abundante brisket deshebrado ahumado lentamente 12h, queso cheddar añejo, aros de cebolla crujientes y BBQ Bourbon.
+            </div>
+            <button class="g-card-btn" onclick="addBurger(5); showPage('menu');">
+              Pedir Platillo · $200
+            </button>
+          </div>
+        </div>
+
+        <!-- PLATILLO 3: JALAPEÑO POPPER -->
+        <div class="g-card">
+          <div class="g-card-media">
+            <div class="g-ph">🌶️<span>Picosita Especial</span></div>
+          </div>
+          <div class="g-card-body">
+            <div class="g-card-top">
+              <h3 class="g-card-title">🌶️ Jalapeño Popper</h3>
+              <span class="g-card-price">$150</span>
+            </div>
+            <p class="g-card-desc">Un balance irresistible entre la suavidad del queso crema y el picor regio.</p>
+            <div class="g-card-ing">
+              <strong>🥗 Ingredientes:</strong>
+              Carne de res (180g), queso crema Philadelphia, chiles jalapeños toreados crujientes, queso monterrey jack, tocino crocante y aderezo chipotle.
+            </div>
+            <button class="g-card-btn" onclick="addBurger(2); showPage('menu');">
+              Pedir Platillo · $150
+            </button>
+          </div>
+        </div>
+
+        <!-- PLATILLO 4: HABANERO POPPER -->
+        <div class="g-card">
+          <div class="g-card-media">
+            <div class="g-ph">🔥<span>Picor Audaz</span></div>
+          </div>
+          <div class="g-card-body">
+            <div class="g-card-top">
+              <h3 class="g-card-title">🔥 Habanero Popper</h3>
+              <span class="g-card-price">$150</span>
+            </div>
+            <p class="g-card-desc">Picor audaz de habanero tatemado, pensado solo para verdaderos valientes.</p>
+            <div class="g-card-ing">
+              <strong>🥗 Ingredientes:</strong>
+              Carne jugosa (180g), queso pepper jack picante, mermelada casera de habanero asado, tiras de tocino ahumado, guacamole fresco y alioli de ajo rostizado.
+            </div>
+            <button class="g-card-btn" onclick="addBurger(4); showPage('menu');">
+              Pedir Platillo · $150
+            </button>
+          </div>
+        </div>
+
+        <!-- PLATILLO 5: BURBU MONSTER -->
+        <div class="g-card featured">
+          <div class="g-card-media">
+            <div class="g-ph">👹<span>La Más Grande</span></div>
+          </div>
+          <div class="g-card-body">
+            <div class="g-card-top">
+              <h3 class="g-card-title">👹 Burbu Monster</h3>
+              <span class="g-card-price">$250</span>
+            </div>
+            <p class="g-card-desc">La más grande del menú: una descomunal combinación de carnes y quesos.</p>
+            <div class="g-card-ing">
+              <strong>🥗 Ingredientes:</strong>
+              Triple carne 100% res (360g), queso cheddar y queso suizo, salchicha polaca asada a la plancha, champiñones al ajillo, tocino doble y aderezo de ceniza de habanero.
+            </div>
+            <button class="g-card-btn" onclick="addBurger(6); showPage('menu');">
+              Pedir Platillo · $250
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-cta">
+        <button class="btn-order" style="animation:none" onclick="showPage('menu')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+          Ver Todas las Hamburguesas del Menú
+        </button>
+      </div>
+    </section>
+
+    <footer>Spot · Precios en pesos mexicanos · #LIFE IS OUR SPOT!</footer>
+  </div>
+
+  <!-- PÁGINA DEL MENÚ -->
+  <div id="page-menu" class="page">
+    <div class="menu-hdr">
+      <button class="back-btn" onclick="showPage('home')">← Inicio</button>
+      <h1>Menú</h1>
+      <p>Ingredientes frescos · Sabores únicos · Monterrey</p>
+      <span id="status" class="status-pill" hidden></span>
+    </div>
+
+    <!-- Pestañas de categorías fijas -->
+    <div class="cat-tabs">
+      <button class="tab active" onclick="goSection('hamburguesas',this)">🍔 Hamburguesas</button>
+      <button class="tab" onclick="goSection('papas',this)">🍟 Papas</button>
+      <button class="tab" onclick="goSection('aderezos',this)">🥫 Aderezos</button>
+      <button class="tab" onclick="goSection('refrescos',this)">🥤 Refrescos</button>
+      <button class="tab" onclick="goSection('contacto',this)">📞 Contacto</button>
+    </div>
+
+    <main class="menu-wrap">
+      <!-- HAMBURGUESAS -->
+      <section class="m-sec" id="hamburguesas">
+        <div class="m-sec-hdr">
+          <h2>Hamburguesas</h2>
+          <span class="note">Carne extra +$30</span>
+        </div>
+        <div class="items-grid" id="burgers-grid"></div>
+      </section>
+
+      <!-- PAPAS -->
+      <section class="m-sec" id="papas">
+        <div class="m-sec-hdr">
+          <h2>Papas</h2>
+        </div>
+        <p style="color:var(--mut);margin-bottom:16px">Elige tu papa y cómo acompañarla.</p>
+        <div class="two">
+          <div class="col">
+            <h3>Con aderezo</h3>
+            <div class="mrow">
+              <span>Francesa</span>
+              <div class="mrow-r"><span class="price">$80</span><button class="btn-add" onclick="addToCart('Papas Francesas c/aderezo',80)">+</button></div>
+            </div>
+            <div class="mrow">
+              <span>Papas Criscut</span>
+              <div class="mrow-r"><span class="price">$80</span><button class="btn-add" onclick="addToCart('Papas Criscut c/aderezo',80)">+</button></div>
+            </div>
+          </div>
+          <div class="col">
+            <h3>Con chilli</h3>
+            <div class="mrow">
+              <span>Francesa</span>
+              <div class="mrow-r"><span class="price">$110</span><button class="btn-add" onclick="addToCart('Papas Francesas c/chilli',110)">+</button></div>
+            </div>
+            <div class="mrow">
+              <span>Papas Criscut</span>
+              <div class="mrow-r"><span class="price">$110</span><button class="btn-add" onclick="addToCart('Papas Criscut c/chilli',110)">+</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADEREZOS -->
+      <section class="m-sec" id="aderezos">
+        <div class="m-sec-hdr">
+          <h2>Aderezos</h2>
+          <span class="note">$20 c/u</span>
+        </div>
+        <div class="sauce-desc-box">
+          <p class="sauce-intro">🥫 Elige tus aderezos favoritos por solo <strong>$20 c/u</strong>. Preparados artesanalmente con recetas exclusivas para elevar el sabor de tus papas o hamburguesas.</p>
+          <p class="sauce-cart-tip">
+            <span>📝</span>
+            <span><strong>Importante:</strong> En el carrito de compras, por favor déjanos una nota en la caja de comentarios especificando a qué producto (hamburguesa o papas) deseas agregar cada aderezo.</span>
+          </p>
+        </div>
+        <div class="items-grid">
+          <div class="m-item">
+            <div class="item-info">
+              <h3>🥫 Mayo</h3>
+              <p>Mayonesa clásica cremosa de la casa.</p>
+            </div>
+            <div class="item-bot">
+              <span class="price">$20</span>
+              <button class="btn-add" onclick="addToCart('Aderezo Mayo',20)">+</button>
+            </div>
+          </div>
+          <div class="m-item">
+            <div class="item-info">
+              <h3>✨ Classy</h3>
+              <p>Nuestra salsa insignia con la receta secreta Spot.</p>
+            </div>
+            <div class="item-bot">
+              <span class="price">$20</span>
+              <button class="btn-add" onclick="addToCart('Aderezo Classy',20)">+</button>
+            </div>
+          </div>
+          <div class="m-item">
+            <div class="item-info">
+              <h3>🌶️ Chipotle</h3>
+              <p>Ahumado con el balance justo de picor.</p>
+            </div>
+            <div class="item-bot">
+              <span class="price">$20</span>
+              <button class="btn-add" onclick="addToCart('Aderezo Chipotle',20)">+</button>
+            </div>
+          </div>
+          <div class="m-item">
+            <div class="item-info">
+              <h3>🔥 Ceniza de Habanero</h3>
+              <p>Picor audaz y ahumado, solo para verdaderos valientes.</p>
+            </div>
+            <div class="item-bot">
+              <span class="price">$20</span>
+              <button class="btn-add" onclick="addToCart('Aderezo Ceniza de Habanero',20)">+</button>
+            </div>
+          </div>
+          <div class="m-item">
+            <div class="item-info">
+              <h3>🧄 Alioli de Ajo Rostizado</h3>
+              <p>Ajo rostizado lentamente con textura suave y gourmet.</p>
+            </div>
+            <div class="item-bot">
+              <span class="price">$20</span>
+              <button class="btn-add" onclick="addToCart('Aderezo Alioli de Ajo Rostizado',20)">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REFRESCOS -->
+      <section class="m-sec" id="refrescos">
+        <div class="m-sec-hdr">
+          <h2>Refrescos</h2>
+        </div>
+        <div class="two">
+          <div class="col">
+            <div class="mrow">
+              <span>Coca Regular, Zero o sabor<small style="display:block;color:var(--mut)">Precio por pieza</small></span>
+              <div class="mrow-r"><span class="price">$30</span><button class="btn-add" onclick="addToCart('Refresco Coca-Cola',30)">+</button></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="mrow">
+              <span>Agua natural</span>
+              <div class="mrow-r"><span class="price">$20</span><button class="btn-add" onclick="addToCart('Agua natural',20)">+</button></div>
+            </div>
+            <div class="mrow">
+              <span>Agua de sabor</span>
+              <div class="mrow-r"><span class="price">$25</span><button class="btn-add" onclick="addToCart('Agua de sabor',25)">+</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section class="m-sec" id="contacto">
+        <div class="m-sec-hdr">
+          <h2>Pide la tuya</h2>
+        </div>
+        <div class="contact-grid">
+          <a href="https://wa.me/528149839966" class="c-card" target="_blank" rel="noopener">
+            <b>WhatsApp</b>
+            81 4983 9966
+          </a>
+          <a href="https://www.instagram.com/spotmty" class="c-card" target="_blank" rel="noopener">
+            <b>Instagram</b>
+            @SPOTMTY
+          </a>
+          <div class="c-card">
+            <b>Horario</b>
+            Lunes-viernes: 1:00 pm - 10:00 pm<br>
+            Sábado: 1:00 pm - 11:00 pm
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Spot · Precios en pesos mexicanos · #LIFE IS OUR SPOT!</footer>
+  </div>
+
+  <!-- SIDEBAR DEL CARRITO -->
+  <div class="cart-ov" id="cart-ov" onclick="toggleCart()"></div>
+  <aside class="cart-sb" id="cart-sb">
+    <div class="cart-hdr">
+      <h2>Tu pedido</h2>
+      <button class="btn-x" onclick="toggleCart()">&#x2715;</button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-foot">
+      <div class="cart-comments-wrap">
+        <label for="cart-comments">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Detalles o notas adicionales:
+        </label>
+        <textarea id="cart-comments" placeholder="Ej: Aderezo Chipotle para la Burger Classy, sin cebolla, etc." rows="2"></textarea>
+      </div>
+      <div class="cart-tot">
+        <span>Total</span>
+        <span class="cart-tot-price" id="cart-total">$0</span>
+      </div>
+      <button class="btn-checkout" id="btn-checkout" onclick="checkout()" disabled>Enviar por WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- MODAL DE AUTENTICACIÓN -->
+  <div class="modal-ov" id="auth-modal">
+    <div class="modal">
+      <button class="btn-x" style="position:absolute;top:14px;right:14px" onclick="closeModal()">&#x2715;</button>
+      <div class="modal-top">
+        <div class="logo-ring">S</div>
+        <h2>Spot</h2>
+        <p id="modal-sub">Accede a tu cuenta</p>
+      </div>
+      <div class="modal-tabs">
+        <button class="m-tab active" id="tab-in" onclick="switchTab('login')">Ingresar</button>
+        <button class="m-tab" id="tab-up" onclick="switchTab('register')">Registrarse</button>
+      </div>
+      <div class="modal-err" id="modal-err"></div>
+      
+      <button class="btn-google" onclick="signInGoogle()">
+        <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Continuar con Google
+      </button>
+
+      <div class="divider"><span>o con correo electrónico</span></div>
+
+      <div id="form-login">
+        <div class="form-g">
+          <label>Correo electrónico</label>
+          <input type="email" id="l-email" placeholder="tu@correo.com" autocomplete="email">
+        </div>
+        <div class="form-g">
+          <label>Contraseña</label>
+          <input type="password" id="l-pass" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button class="btn-submit" onclick="emailSignIn()">Ingresar</button>
+      </div>
+
+      <div id="form-register" style="display:none">
+        <div class="form-g">
+          <label>Nombre</label>
+          <input type="text" id="r-name" placeholder="Tu nombre">
+        </div>
+        <div class="form-g">
+          <label>Correo electrónico</label>
+          <input type="email" id="r-email" placeholder="tu@correo.com" autocomplete="email">
+        </div>
+        <div class="form-g">
+          <label>Contraseña</label>
+          <input type="password" id="r-pass" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+        </div>
+        <button class="btn-submit" onclick="emailRegister()">Crear cuenta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICACIONES -->
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <!-- SCRIPTS -->
+  <script src="app.js"></script>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { 
+      getAuth, 
+      GoogleAuthProvider, 
+      signInWithPopup, 
+      createUserWithEmailAndPassword, 
+      signInWithEmailAndPassword, 
+      signOut, 
+      onAuthStateChanged, 
+      updateProfile 
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAduTPzkvJmQvBjvN5d_54mLx0NPNTi0u0",
+      authDomain: "spot-7c298.firebaseapp.com",
+      projectId: "spot-7c298",
+      storageBucket: "spot-7c298.firebasestorage.app",
+      messagingSenderId: "871983984490",
+      appId: "1:871983984490:web:0fd4596257692aac24ff13",
+      measurementId: "G-QFTCQZBZ4W"
+    };
+
+    const ERRS = {
+      'auth/email-already-in-use':   'Este correo ya está registrado',
+      'auth/invalid-email':          'Correo inválido',
+      'auth/weak-password':          'Contraseña muy débil (mínimo 6 caracteres)',
+      'auth/user-not-found':         'No existe una cuenta con este correo',
+      'auth/wrong-password':         'Contraseña incorrecta',
+      'auth/invalid-credential':     'Correo o contraseña incorrectos',
+      'auth/popup-closed-by-user':   'Inicio de sesión cancelado',
+      'auth/network-request-failed': 'Error de conexión, verifica tu internet',
+      'auth/operation-not-allowed':  'Debes habilitar este método en Firebase Authentication',
+      'auth/unauthorized-domain':    'Dominio no autorizado en Firebase Console'
+    };
+    const friendly = code => ERRS[code] || 'Ocurrió un error: ' + (code || 'intenta de nuevo');
+
+    try {
+      const app  = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const googleProvider = new GoogleAuthProvider();
+
+      onAuthStateChanged(auth, user => {
+        const authBtns = document.getElementById('auth-btns');
+        const userInfo = document.getElementById('user-info');
+        if (user) {
+          if (authBtns) authBtns.style.display = 'none';
+          if (userInfo) userInfo.style.display = 'flex';
+          const name = user.displayName || user.email.split('@')[0] || 'Usuario';
+          const firstName = name.split(' ')[0];
+          const nameEl = document.getElementById('u-name');
+          const avatarEl = document.getElementById('u-avatar');
+          if (nameEl) nameEl.textContent = firstName;
+          if (avatarEl) avatarEl.textContent = firstName[0].toUpperCase();
+          if (window.closeModal) window.closeModal();
+          if (window.showToast) window.showToast('¡Bienvenido, ' + firstName + '!');
+        } else {
+          if (authBtns) authBtns.style.display = 'flex';
+          if (userInfo) userInfo.style.display = 'none';
+        }
+      });
+
+      window.signInGoogle = async () => {
+        if (window.clearErr) window.clearErr();
+        try {
+          await signInWithPopup(auth, googleProvider);
+        } catch(e) {
+          if (window.showErr) window.showErr(friendly(e.code));
+        }
+      };
+
+      window.emailSignIn = async () => {
+        if (window.clearErr) window.clearErr();
+        const email = document.getElementById('l-email')?.value.trim();
+        const pass  = document.getElementById('l-pass')?.value;
+        if (!email || !pass) return window.showErr?.('Completa todos los campos');
+        try {
+          await signInWithEmailAndPassword(auth, email, pass);
+        } catch(e) {
+          if (window.showErr) window.showErr(friendly(e.code));
+        }
+      };
+
+      window.emailRegister = async () => {
+        if (window.clearErr) window.clearErr();
+        const name  = document.getElementById('r-name')?.value.trim();
+        const email = document.getElementById('r-email')?.value.trim();
+        const pass  = document.getElementById('r-pass')?.value;
+        if (!name || !email || !pass) return window.showErr?.('Completa todos los campos');
+        if (pass.length < 6) return window.showErr?.('La contraseña debe tener mínimo 6 caracteres');
+        try {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await updateProfile(cred.user, { displayName: name });
+        } catch(e) {
+          if (window.showErr) window.showErr(friendly(e.code));
+        }
+      };
+
+      window.signOutUser = async () => {
+        await signOut(auth);
+        if (window.showToast) window.showToast('Sesión cerrada');
+      };
+
+    } catch(e) {
+      console.warn('Error inicializando Firebase:', e);
+      const stub = () => window.showErr?.('Error de configuración en Firebase: ' + e.message);
+      window.signInGoogle = window.emailSignIn = window.emailRegister = stub;
+      window.signOutUser  = () => {};
+    }
+  </script>
+</body>
+</html>
